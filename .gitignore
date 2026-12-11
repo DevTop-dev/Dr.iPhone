@@ -1,6 +1,3 @@
-.DS_Store
-.build/
-.swiftpm/
-*.xcuserstate
-xcuserdata/
-DerivedData/
+node_modules
+.wrangler
+.vercel

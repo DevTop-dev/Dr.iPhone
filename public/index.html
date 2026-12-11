@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLAGGED — Spot the scam before it spots you</title>
+<meta name="description" content="A free 60-second daily game that trains you to spot scams. Same 5 cards for the whole world. No premium, no ads, no catch.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="FLAGGED — Can you spot the scam?">
+<meta property="og:description" content="5 messages. Scam or legit? A free daily game that makes you scam-proof. Beat your friends.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="FLAGGED home"><span id="brand-logo"></span><b>FLAGGED</b></a>
+    <nav class="dnav" aria-label="Main">
+      <a data-nav="home" href="#/">Play</a>
+      <a data-nav="scan" href="#/scan">Scan</a>
+      <a data-nav="shield" href="#/shield">Family Shield</a>
+      <a data-nav="playbook" href="#/playbook">Playbook</a>
+      <a data-nav="board" href="#/board">Leaderboard</a>
+      <a data-nav="me" href="#/me">Profile</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"><div class="boot"><div class="skeleton"></div></div></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-l"><b>FLAGGED</b><span>Free forever. No Premium. No ads. No catch.</span></div>
+    <nav class="foot-nav"><a href="#/about">About &amp; privacy</a><a href="#/playbook">Playbook</a><a href="#/shield">Family Shield</a></nav>
+    <div class="devtop" id="devtop">
+      <span>powered by <b>DevTop</b></span>
+      <a href="https://devtopmainsite.vercel.app/" target="_blank" rel="noopener">Go to our page</a>
+      <button class="dash" id="dt-dash" aria-label="More options" title="">—</button>
+      <button class="dt-post" id="dt-post" hidden>Post</button>
+    </div>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Main">
+  <a data-nav="home" href="#/"><i data-ic="home"></i><span>Play</span></a>
+  <a data-nav="scan" href="#/scan"><i data-ic="scan"></i><span>Scan</span></a>
+  <a data-nav="shield" href="#/shield"><i data-ic="shield"></i><span>Shield</span></a>
+  <a data-nav="board" href="#/board"><i data-ic="board"></i><span>Board</span></a>
+  <a data-nav="me" href="#/me"><i data-ic="me"></i><span>Profile</span></a>
+</nav>
+
+<noscript><p style="padding:24px;color:#fff">FLAGGED needs JavaScript to run.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name = "flagged"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Static site (free, served by Cloudflare's edge). Only /api/* wakes the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Create with:  npx wrangler d1 create flagged-db   -> paste the id below
+[[d1_databases]]
+binding = "DB"
+database_name = "flagged-db"
+database_id = "00000000-0000-0000-0000-000000000000"

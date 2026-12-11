@@ -1,0 +1,17 @@
+{
+  "name": "flagged",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FLAGGED — train your scam instincts. Free forever.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "wrangler dev",
+    "db:init": "wrangler d1 execute flagged-db --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute flagged-db --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

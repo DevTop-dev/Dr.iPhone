@@ -1,70 +1,30 @@
-# Dr.iPhone
+# FLAGGED — Spot the scam before it spots you
 
-A real macOS app for iPhone diagnostics, backup, and recovery/DFU-mode
-assistance — built in Swift + SwiftUI, driving the genuine, open-source
-`libimobiledevice` / `libirecovery` / `idevicerestore` tools over USB.
+A free 60-second daily game + real protection tools (message scanner, family safe word).
+**No Premium, no Pro, no ads, no paid features.** Same 5 cards for the whole world every day (Wordle-style), duels with friends, shareable story images, leaderboards.
 
-**What this is not:** a jailbreak tool, an Activation Lock remover, or a
-Screen Time / lock-screen passcode bypass. Those are explicitly out of
-scope — see [`ZIPHONE_ANALYSIS.md`](./ZIPHONE_ANALYSIS.md) for why, and the
-Security/Screen Time sections in-app for what Dr.iPhone offers instead
-(Apple's own official recovery paths).
+## Stack (all free tier, no credit card needed)
+- Cloudflare Workers (API + static hosting) · Cloudflare D1 (SQLite) · vanilla JS PWA, no build step, no external fonts/CDNs.
 
-## What's real right now
-
-| Feature | Backed by | Status |
-|---|---|---|
-| Device detection (model, iOS version, storage, serial) | `ideviceinfo` | Fully working, needs a real device + the CLI tools installed |
-| USB attach/detach events | `idevice_id -l` polling | Fully working |
-| Pairing / trust status | `idevicepair` | Fully working |
-| Battery %, charging state, storage | `ideviceinfo` battery/disk keys | Working where iOS exposes the field — reported honestly as "Unavailable" otherwise |
-| Local backup / restore | `idevicebackup2` | Fully working |
-| Firmware restore from a signed IPSW | `idevicerestore` | Fully working, subject to Apple's own signing window for that firmware |
-| Recovery Mode / DFU Mode detection | `irecovery -q` | Fully working when a device is actually in that mode |
-| Screen Time guidance | Static, accurate guidance to Apple's own recovery flows | No bypass — this is intentionally guidance-only |
-| Activation Lock | Links to Apple's official checker | Intentionally not queried/removed by this app |
-
-## What needs a real Mac to verify
-
-This project was written in a Linux sandbox with no macOS, no Xcode, and
-no physical iPhone attached — so nothing here has actually been compiled
-or run against a device. The code is real (no mocked data paths, no fake
-progress bars, no stub buttons), but "write it correctly" and "verify it
-builds and works" are two different claims, and only the second one needs
-a Mac. See [`INSTALL.md`](./INSTALL.md) for exact build/run steps, and
-please open an issue with whatever `swift build` or Xcode actually prints
-if something doesn't compile cleanly on the first try — SwiftUI API
-surface shifts between OS point releases often enough that a specific
-modifier name is the most likely thing to need a one-line fix.
-
-## Project layout
-
+## Deploy (about 5 minutes)
 ```
-DrIPhone/
-  Package.swift                  — Swift Package manifest (open directly in Xcode)
-  Sources/DrIPhone/
-    App/                         — App entry point + shared AppState
-    Modules/
-      DeviceManager/             — Module 1: device identity & info
-      USBConnectionManager/      — Module 2: attach/detach polling
-      RecoveryManager/           — Module 3: Recovery/DFU detection
-      RestoreManager/            — Module 4: idevicerestore wrapper
-      BackupManager/             — Module 5: idevicebackup2 wrapper
-      DiagnosticsEngine/         — Module 6: battery/storage/connection checks
-      ScreenTimeGuide/           — Module 7: official recovery guidance (no bypass)
-      DeviceSecurityInfo/        — Module 8: pairing/lock/Activation Lock info
-      ZiPhoneCompatibility/      — Module 9: ZiPhone repo analysis, in-app
-      Logging/                   — Module 10: AppLogger
-    Core/                        — ProcessRunner, DependencyChecker
-    UI/Views, UI/Components      — SwiftUI interface
-ZIPHONE_ANALYSIS.md              — Full ZiPhone repository review
-INSTALL.md                       — Build & run instructions
+npm install
+npx wrangler login
+npx wrangler d1 create flagged-db        # copy the database_id into wrangler.toml
+npm run db:init:remote
+npm run deploy
 ```
+Then in `public/index.html` make `og:image` an absolute URL (https://YOUR-DOMAIN/icons/og.png) for link previews.
+Local dev: `npm run db:init && npm run dev` → http://localhost:8787. Tests: `npm test` (logic) and `node test/e2e-api.mjs` (API, needs dev server).
 
-## License
+## Free-tier limits you should know (Cloudflare, Dec 2026 docs)
+- Workers Free: 100,000 requests/day (API calls only: static files are served without invoking the Worker), 10 ms CPU/request.
+- D1 Free: 5M rows read/day, 100k rows written/day, 5 GB. One daily submission writes ~10–15 rows → roughly 7–10k daily players before the write limit. Past that, Workers Paid ($5/month) removes it — **that is the first cost you'd hit at scale**; nothing is charged automatically on the free plan.
+- Add one Cloudflare rate-limiting rule for `/api/*` (dashboard → Security → WAF; the free plan includes one).
 
-Dr.iPhone's own source is provided as-is for you to build and modify.
-It links to/shells out to `libimobiledevice`, `libirecovery`, and
-`idevicerestore`, each under LGPL-2.1/GPLv3 — install them via Homebrew
-rather than bundling, and see their own projects for their license terms.
-No code from ZiPhone (GPLv2) is included.
+## Design notes
+- Accounts: instant guest + secret recovery key (100-bit). No email, no passwords (password hashing would exceed the 10 ms free CPU budget).
+- Server re-scores every daily submission from the card IDs (clients can't forge scores); one submission per user per day (DB primary key).
+- Daily day = UTC. Content: 40 cards in `public/data/scenarios.js` (cycle = 8 days; add cards and the cycle grows automatically — `npm test` validates every highlight).
+- Scanner (`public/js/analyzer.js`) is 100% client-side.
+- "powered by DevTop" footer included; the hidden "Post" button needs a `window.DEVTOP_POST` handler.
